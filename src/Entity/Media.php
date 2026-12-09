@@ -74,13 +74,19 @@ class Media extends AbstractEntity implements Stringable
     #[ORM\Column(type: Types::STRING, length: 64, nullable: true)]
     protected ?string $license = null;
 
-    #[ORM\Column(type: Types::STRING, length: 255, nullable: true)]
+    /**
+     * As long as an address can be: a file's name in it, encoded, can make it
+     * run past 255 characters.
+     */
+    #[ORM\Column(type: Types::STRING, length: 2048, nullable: true)]
     protected ?string $licenseUrl = null;
 
     /**
-     * The page it was taken from: a Wikimedia Commons file, a stock photo.
+     * The page it was taken from: a Wikimedia Commons file, a stock photo. As
+     * long as an address can be: a long name, its accents encoded, runs past
+     * 255 characters.
      */
-    #[ORM\Column(type: Types::STRING, length: 255, nullable: true)]
+    #[ORM\Column(type: Types::STRING, length: 2048, nullable: true)]
     protected ?string $sourceUrl = null;
 
     #[ORM\ManyToOne(targetEntity: MediaFolder::class, inversedBy: 'media')]
