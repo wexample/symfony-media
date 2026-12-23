@@ -90,6 +90,21 @@ class Media extends AbstractEntity implements MediaEntityInterface, Stringable
     #[ORM\Column(type: Types::STRING, length: 2048, nullable: true)]
     protected ?string $sourceUrl = null;
 
+    /**
+     * What the file shows, read in its place by whoever cannot see it: the
+     * `alt` of an image. The one a page uses unless it gives its own, for a
+     * file shown where it says something else.
+     */
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    protected ?string $alt = null;
+
+    /**
+     * The line shown under it, the same everywhere unless a page gives its
+     * own.
+     */
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    protected ?string $caption = null;
+
     #[ORM\ManyToOne(targetEntity: MediaFolder::class, inversedBy: 'media')]
     #[ORM\JoinColumn(nullable: true)]
     protected ?MediaFolder $folder = null;
@@ -200,6 +215,30 @@ class Media extends AbstractEntity implements MediaEntityInterface, Stringable
     public function setRestricted(bool $restricted): static
     {
         $this->restricted = $restricted;
+
+        return $this;
+    }
+
+    public function getAlt(): ?string
+    {
+        return $this->alt;
+    }
+
+    public function setAlt(?string $alt): static
+    {
+        $this->alt = $alt;
+
+        return $this;
+    }
+
+    public function getCaption(): ?string
+    {
+        return $this->caption;
+    }
+
+    public function setCaption(?string $caption): static
+    {
+        $this->caption = $caption;
 
         return $this;
     }

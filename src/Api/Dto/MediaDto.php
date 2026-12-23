@@ -26,6 +26,10 @@ class MediaDto extends AbstractEntityDto
 
     public bool $restricted;
 
+    public ?string $alt;
+
+    public ?string $caption;
+
     public ?string $author;
 
     public ?string $license;
@@ -48,6 +52,8 @@ class MediaDto extends AbstractEntityDto
         $dto->width = $entity->getWidth();
         $dto->height = $entity->getHeight();
         $dto->restricted = $entity->isRestricted();
+        $dto->alt = $entity->getAlt();
+        $dto->caption = $entity->getCaption();
         $dto->author = $entity->getAuthor();
         $dto->license = $entity->getLicense();
         $dto->licenseUrl = $entity->getLicenseUrl();
