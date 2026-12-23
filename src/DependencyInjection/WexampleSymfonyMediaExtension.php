@@ -4,9 +4,29 @@ namespace Wexample\SymfonyMedia\DependencyInjection;
 
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Wexample\SymfonyHelpers\DependencyInjection\AbstractWexampleSymfonyExtension;
+use Wexample\SymfonyHelpers\Entity\Interfaces\MediaEntityInterface;
+use Wexample\SymfonyMedia\Entity\Media;
 
 class WexampleSymfonyMediaExtension extends AbstractWexampleSymfonyExtension
 {
+    /**
+     * A package pointing at a media without depending on the library
+     * (MediaEntityInterface) points at this one: the library says so itself,
+     * the application has nothing to declare.
+     */
+    public function prepend(ContainerBuilder $container): void
+    {
+        parent::prepend($container);
+
+        $container->prependExtensionConfig('doctrine', [
+            'orm' => [
+                'resolve_target_entities' => [
+                    MediaEntityInterface::class => Media::class,
+                ],
+            ],
+        ]);
+    }
+
     public function load(
         array $configs,
         ContainerBuilder $container
