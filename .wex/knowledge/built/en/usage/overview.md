@@ -29,6 +29,16 @@ wexample_symfony_media:
     manage_role: ROLE_ADMIN                           # add, rename, move, delete
 ```
 
+## Description
+
+What a file shows, for whoever cannot see it (`alt`), and the line shown under it (`caption`): the ones a page uses unless it gives its own — an image saying something else where it is placed.
+
+```php
+$media->setAlt('Share of projects late, by year')->setCaption('Source: internal survey, 2025');
+```
+
+Both are in the API's `MediaDto`; the schema.org description adds the `caption`.
+
 ## Credit
 
 A file someone else made carries what is owed to them — who made it, its license, where it was taken from —, given whole from one source:
