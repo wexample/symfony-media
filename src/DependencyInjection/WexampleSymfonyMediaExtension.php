@@ -43,5 +43,6 @@ class WexampleSymfonyMediaExtension extends AbstractWexampleSymfonyExtension
         $container->setParameter('wexample_symfony_media.upload_max_size', $config['upload_max_size']);
         $container->setParameter('wexample_symfony_media.view_role', $config['view_role']);
         $container->setParameter('wexample_symfony_media.manage_role', $config['manage_role']);
+        $container->setParameter('wexample_symfony_media.read_role', $config['read_role'] ?? $config['view_role']);
     }
 }

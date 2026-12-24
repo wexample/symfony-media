@@ -136,7 +136,7 @@ final class MediaFileController
 
         // Thrown rather than answered: the firewall turns it into a sign-in
         // for whoever is not signed in yet.
-        if (! $this->authorizationChecker->isGranted(MediaVoter::VIEW, $media)) {
+        if (! $this->authorizationChecker->isGranted(MediaVoter::READ, $media)) {
             throw new AccessDeniedException();
         }
 
