@@ -2,6 +2,8 @@
 
 namespace Wexample\SymfonyMedia\Tests\Integration;
 
+use Doctrine\ORM\PersistentCollection;
+use Wexample\SymfonyMedia\Entity\MediaFolder;
 use Wexample\SymfonyMedia\Exception\MediaLibraryException;
 use Wexample\SymfonyMedia\Service\MediaLibraryService;
 use Wexample\SymfonyMedia\Service\MediaStorage;
@@ -36,6 +38,29 @@ class LibraryTest extends AbstractMediaTestCase
         $this->assertSame(['Inside', 'inside.png'], array_column($inner, 'name'));
         $this->assertSame($photos->getId().'/'.$inner[0]['id'], $inner[0]['path']);
         $this->assertSame($photos->getId().'/'.$inner[1]['id'], $inner[1]['path']);
+    }
+
+    public function testAFolderAskedWhetherItHoldsAnythingIsCountedNotLoaded(): void
+    {
+        $library = $this->service(MediaLibraryService::class);
+        $photos = $library->createFolder('Photos');
+        $inside = $library->createFolder('Inside', $photos);
+        $this->service(MediaStorage::class)->import($this->png(), 'inside.png', $inside);
+        $this->entityManager->clear();
+
+        // Listing a level asks each folder for its folders.
+        $this->assertTrue($library->level(null, 0, 10)['items'][0]['hasChildren']);
+        $photos = $this->entityManager->find(MediaFolder::class, $photos->getId());
+        $this->assertInstanceOf(PersistentCollection::class, $children = $photos->getChildren());
+        $this->assertFalse($children->isInitialized());
+
+        // Deleting one asks it for its folders, then for its media.
+        $inside = $this->entityManager->find(MediaFolder::class, $inside->getId());
+        $this->assertFalse($inside->isEmpty());
+        $this->assertInstanceOf(PersistentCollection::class, $children = $inside->getChildren());
+        $this->assertInstanceOf(PersistentCollection::class, $media = $inside->getMedia());
+        $this->assertFalse($children->isInitialized());
+        $this->assertFalse($media->isInitialized());
     }
 
     public function testAFolderNeitherGoesInsideItselfNorLeavesWhileFull(): void

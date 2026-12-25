@@ -29,16 +29,21 @@ class MediaFolder extends AbstractEntity implements Stringable
     protected ?self $parent = null;
 
     /**
+     * Counted rather than loaded when a folder is only asked whether it holds
+     * any: every folder of a level listed is.
+     *
      * @var Collection<int, self>
      */
-    #[ORM\OneToMany(mappedBy: 'parent', targetEntity: self::class)]
+    #[ORM\OneToMany(mappedBy: 'parent', targetEntity: self::class, fetch: 'EXTRA_LAZY')]
     #[ORM\OrderBy(['name' => 'ASC'])]
     protected Collection $children;
 
     /**
+     * Counted alike: one folder may hold most of a library's media.
+     *
      * @var Collection<int, Media>
      */
-    #[ORM\OneToMany(mappedBy: 'folder', targetEntity: Media::class)]
+    #[ORM\OneToMany(mappedBy: 'folder', targetEntity: Media::class, fetch: 'EXTRA_LAZY')]
     protected Collection $media;
 
     public function __construct(
