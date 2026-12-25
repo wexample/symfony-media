@@ -41,6 +41,23 @@ class AccessTest extends AbstractMediaTestCase
         $this->assertSame('image/webp', $thumbnail->headers->get('Content-Type'));
     }
 
+    public function testAMediaNamedWithAPathSeparatorIsStillServed(): void
+    {
+        // As an upload names it when its file name comes with a path.
+        $media = $this->service(MediaStorage::class)->import($this->png(), 'scans/2026\a.png');
+        $controller = $this->service(MediaFileController::class);
+        $this->signIn('ROLE_USER');
+
+        $shown = $controller->file((string) $media->getId(), new Request());
+        $this->assertSame('inline; filename=scans_2026_a.png', $shown->headers->get('Content-Disposition'));
+
+        $thumbnail = $controller->thumbnail((string) $media->getId(), 160);
+        $this->assertSame('inline; filename=scans_2026_a.png.webp', $thumbnail->headers->get('Content-Disposition'));
+
+        // What it is called in the library is left as it was given.
+        $this->assertSame('scans/2026\a.png', $media->getName());
+    }
+
     public function testTheETagFollowsTheFileWithoutReadingIt(): void
     {
         $storage = $this->service(MediaStorage::class);

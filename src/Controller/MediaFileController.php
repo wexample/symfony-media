@@ -159,6 +159,10 @@ final class MediaFileController
         // the path with those two tells its versions apart for the cost of a stat.
         $file = $response->getFile();
         $response->setEtag(hash('xxh128', $path."\0".$file->getSize()."\0".$file->getMTime()));
+        // A media is named by whoever keeps it, a path separator included,
+        // which no file name sent to a browser may hold: the header is
+        // refused with one, and the file would not be served at all.
+        $name = str_replace(['/', '\\'], '_', $name);
         $response->setContentDisposition($disposition, $name, $this->asciiFallback($name));
         $response->setPrivate();
         $response->headers->set('X-Content-Type-Options', 'nosniff');

@@ -54,6 +54,21 @@ class AccessGrantTest extends AbstractMediaTestCase
         $controller->grant((string) $grant->getId(), Request::create($url));
     }
 
+    public function testAGrantDownloadsAMediaRenamedWithAPathSeparator(): void
+    {
+        $media = $this->service(MediaStorage::class)->import($this->text('the book'), 'book.pdf')->setRestricted(true);
+        $this->service(MediaLibraryService::class)->rename($media, 'Book 1/2.pdf');
+        $access = $this->service(MediaAccessService::class);
+        $grant = $access->grant($media, new DateTimeImmutable('+1 day'), maxUses: 2, origin: 'test:1');
+        $this->entityManager->flush();
+
+        $response = $this->service(MediaFileController::class)->grant((string) $grant->getId(), Request::create($access->getUrl($grant)));
+
+        // The use counted is a download made, not one lost to an error.
+        $this->assertSame('attachment; filename="Book 1_2.pdf"', $response->headers->get('Content-Disposition'));
+        $this->assertSame(1, $grant->getUses());
+    }
+
     public function testATamperedOrExpiredLinkLeadsNowhere(): void
     {
         $media = $this->service(MediaStorage::class)->import($this->text('the book'), 'book.pdf');
