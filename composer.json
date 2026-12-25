@@ -1,7 +1,7 @@
 {
   "name": "wexample/symfony-media",
   "description": "A media library: files kept for themselves, in folders, served behind an access check, with thumbnails; entities point at them with plain relations",
-  "version": "10.0.0",
+  "version": "11.0.0",
   "type": "library",
   "license": "MIT",
   "autoload": {
@@ -23,9 +23,9 @@
   "require": {
     "php": ">=8.5",
     "ext-gd": "*",
-    "wexample/symfony-api": ">=27.0.0",
-    "wexample/symfony-helpers": ">=20.1.0",
-    "wexample/php-pseudocode": ">=3.1.0",
+    "wexample/symfony-api": ">=28.0.0",
+    "wexample/symfony-helpers": ">=21.0.0",
+    "wexample/php-pseudocode": ">=3.2.0",
     "wexample/symfony-pseudocode": ">=4.0.2",
     "symfony/mime": "^7.4 || ^8.0",
     "symfony/security-bundle": "^7.4 || ^8.0"

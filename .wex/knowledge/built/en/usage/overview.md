@@ -25,7 +25,8 @@ $media = $storage->import($uploadedPath, 'Cover photo.png', $folder);
 wexample_symfony_media:
     storage_dir: '%kernel.project_dir%/var/media'   # out of public/: every file goes through the access check
     thumbnail_sizes: [160, 480]                       # the only widths drawn
-    view_role: ROLE_USER                              # browse and read
+    view_role: ROLE_USER                              # browse, and read unless read_role says otherwise
+    read_role: ~                                      # read a file not restricted; PUBLIC_ACCESS for public pictures
     manage_role: ROLE_ADMIN                           # add, rename, move, delete
 ```
 
@@ -51,9 +52,9 @@ $media->setCredit('Jane Doe', 'CC BY-SA 4.0', 'https://creativecommons.org/licen
 
 ## Reading
 
-`GET /_media/{id}` sends the file, `GET /_media/{id}/thumbnail/{width}` a webp copy drawn the first time it is asked for, at one of the configured widths, never larger than the original (GD: jpeg, png, gif, webp). Both need `MEDIA_VIEW`. A file the browser shows safely — a raster image, a PDF, a sound, a video, plain text — is sent inline; anything else, an SVG or an HTML file among them, is downloaded, and every answer is sandboxed (`Content-Security-Policy: sandbox`). `?download=1` downloads whatever it is.
+`GET /_media/{id}` sends the file, `GET /_media/{id}/thumbnail/{width}` a webp copy drawn the first time it is asked for, at one of the configured widths, never larger than the original (GD: jpeg, png, gif, webp). Both need `MEDIA_READ`: `read_role`, or `view_role` when it is not set — a public site sets `read_role: PUBLIC_ACCESS`, its pictures read by anyone while its library stays its people's. A restricted file is read by whoever manages the library, or through a grant. A file the browser shows safely — a raster image, a PDF, a sound, a video, plain text — is sent inline; anything else, an SVG or an HTML file among them, is downloaded, and every answer is sandboxed (`Content-Security-Policy: sandbox`). `?download=1` downloads whatever it is.
 
-`Security\MediaVoter` grants `MEDIA_VIEW` and `MEDIA_MANAGE` from the configured roles, with the media or folder as subject, so that an application can add a finer voter.
+`Security\MediaVoter` grants `MEDIA_VIEW`, `MEDIA_READ` and `MEDIA_MANAGE` from the configured roles, with the media or folder as subject, so that an application can add a finer voter.
 
 ## Restricted media and access grants
 
