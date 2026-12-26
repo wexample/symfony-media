@@ -1,3 +1,12 @@
 wexample_symfony_media:
   storage_dir: '%kernel.project_dir%/var/media'
   thumbnail_sizes: [160, 480]
+
+doctrine:
+  orm:
+    mappings:
+      FixtureApp:
+        type: attribute
+        dir: '%kernel.project_dir%/Entity'
+        prefix: 'Wexample\SymfonyMedia\Tests\Fixtures\App\Entity'
+        is_bundle: false

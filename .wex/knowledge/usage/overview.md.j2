@@ -40,6 +40,21 @@ $media->setAlt('Share of projects late, by year')->setCaption('Source: internal 
 
 Both are in the API's `MediaDto`; the schema.org description adds the `caption`.
 
+## A face
+
+Something with a face — a user, a person, a speaker — holds a picture of the library standing for it wherever it is named: `AvatarEntityTrait` and `AvatarEntityInterface`.
+
+```php
+class User extends AbstractUser implements AvatarEntityInterface
+{
+    use AvatarEntityTrait;
+}
+
+$user->setAvatar($media);
+```
+
+The picture deleted, the entity has no face again (`SET NULL`): the design system's avatar draws its initials. A page shows it at one of the thumbnail widths (`/_media/{id}/thumbnail/160`).
+
 ## Credit
 
 A file someone else made carries what is owed to them — who made it, its license, where it was taken from —, given whole from one source:
